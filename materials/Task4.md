@@ -1,5 +1,23 @@
 # Merge Conflict Resolve Simulation
 
+**Workflow:**
+
+```mermaid
+flowchart TD
+    A[Initialize Git Repository] --> B[Create & switch to feature-1]
+    B --> C[Edit and commit home.html]
+    C --> D[Switch to feature-2]
+    D --> E[Edit and commit home.html in feature-2]
+    E --> F[Switch back to feature-1]
+    F --> G[Merge feature-2 into feature-1]
+    G --> H{Merge Conflict?}
+    H -- Yes --> I[Edit home.html to resolve conflict]
+    I --> J[Stage and commit resolved file]
+    J --> K[Verify merge commit in history]
+```
+
+---
+
 1. Initialized Git repository and switched to a new beanch `feature-1`.
 
 2. Created and Committed Changes in feature-1

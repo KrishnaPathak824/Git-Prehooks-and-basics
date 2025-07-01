@@ -1,8 +1,20 @@
 # Recover deleted git branch from local
 
-[text](https://imran-ahmad.medium.com/how-to-recover-restore-deleted-git-branch-5a068c07bed2)
+[Git reflog](https://imran-ahmad.medium.com/how-to-recover-restore-deleted-git-branch-5a068c07bed2)
 
-`git reflog` gives list of all recent actions in the repository, including the SHA (commit hash).
+`git reflog` gives list of all recent actions in the repository, including the SHA (commit hash). `reflog` only exists on your local machine. Git `reflog` entries are garbage collected after a while.
+
+**Workflow:**
+
+```mermaid
+flowchart TD
+    A[Create GitHub Repo with dev branch] --> B[Create 'test' branch and commit app.js]
+    B --> C[Check git reflog - commit hash recorded]
+    C --> D[Delete 'test' branch]
+    D --> E[Check reflog again - commit still exists]
+    E --> F[Recover branch using commit hash]
+    F --> G[Branch and content restored successfully]
+```
 
 ---
 

@@ -1,6 +1,32 @@
 # Removing sensitive data from a repository, remove them from the entire history
 
-[text](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+[Github Docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+
+**Workflow :**
+
+```mermaid
+flowchart TD
+    A[Initialize Git Project] --> B[Commit & Push with config.js in feature3]
+    B --> C[Merge feature3 into main and PR to dev]
+    C --> D[Realize config.js has sensitive data]
+    D --> E[Install git-filter-repo]
+    E --> F[Clone fresh copy of repo]
+    F --> G[Run git-filter-repo to remove config.js]
+    G --> H[Force push cleaned branches]
+    H --> I[Verify removal from main, feature3, PR]
+    I --> J[Rotate/revoke leaked secret]
+    J --> K[Optional: Contact GitHub Support]
+    K --> L[Notify collaborators to rebase their branches]
+
+    subgraph Risks
+        R1[GitHub PR diffs may cache old data]
+        R2[Forked repos may still have secrets]
+        R3[Cloned copies must be cleaned]
+        R4[Merged branches can reintroduce history]
+    end
+
+    L --> Risks
+```
 
 1. Initialized git to a project.
 

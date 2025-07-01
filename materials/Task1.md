@@ -22,6 +22,19 @@ Exiting non-zero from this hook aborts the commit.
 
 ---
 
+**Workflow:**
+
+```mermaid
+flowchart TD
+A[Start Commit] --> B[Git runs pre-commit hook]
+B --> C[Check staged files]
+C --> D{Is config.js staged?}
+D -- Yes --> E[Abort commit]
+E --> F[Show error message]
+D -- No --> G[Allow commit to proceed]
+G --> H[Commit successful]
+```
+
 #### Pre-commit hook to prevent committing `config.js`
 
 - Preventing committing sensitive files which contains credentials in config.js.
